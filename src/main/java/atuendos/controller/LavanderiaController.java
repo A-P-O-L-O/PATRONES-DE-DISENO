@@ -1,6 +1,8 @@
 package atuendos.controller;
 
 
+import atuendos.command.EnviarLavanderiaCommand;
+import atuendos.command.Invoker;
 import atuendos.entity.Prenda;
 import atuendos.repository.PrendaRepository;
 import atuendos.service.LavanderiaService;
@@ -37,5 +39,18 @@ public class LavanderiaController {
     @PostMapping("/enviar/{cantidad}")
     public void enviar(@PathVariable int cantidad){
         service.enviarLavanderia(cantidad);
+    }
+
+
+    @PostMapping("/enviarCommand/{cantidad}")
+    public void enviarCommand(@PathVariable int cantidad){
+
+        Invoker invoker = new Invoker();
+
+        invoker.setCommand(
+                new EnviarLavanderiaCommand(service, cantidad)
+        );
+
+        invoker.ejecutar();
     }
 }

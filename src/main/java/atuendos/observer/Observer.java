@@ -1,0 +1,6 @@
+package atuendos.observer;
+
+public interface Observer {
+
+    void actualizar(String mensaje);
+}
